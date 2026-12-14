@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year’s Eve TV/Movie Moments: Exact Start Times So That Iconic Scenes Hit At Midnight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Limelight&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0d0f2e;
+    --velvet: #4a0f22;
+    --red: #d7263d;
+    --butter: #ffd36b;
+    --gold: #f5b93c;
+    --paper: #fbf3e0;
+    --ink: #1c1633;
+    --muted: #9ea3d6;
+    --cyan: #5ce1e6;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(255,92,138,.16), transparent 60%),
+      radial-gradient(900px 500px at 5% 0%, rgba(92,225,230,.10), transparent 60%),
+      var(--night);
+    color: #fff;
+    font-family: "Barlow", system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 48px; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr 470px; gap: 20px; align-items: center; }
+  .marquee {
+    position: relative; z-index: 2;
+    padding: 52px 52px 50px;
+    border-radius: 8px;
+    background:
+      radial-gradient(circle, var(--butter) 0 3.5px, transparent 4.5px) 0 0 / 26px 20px repeat-x,
+      radial-gradient(circle, var(--butter) 0 3.5px, transparent 4.5px) 0 100% / 26px 20px repeat-x,
+      radial-gradient(circle, var(--butter) 0 3.5px, transparent 4.5px) 0 0 / 20px 26px repeat-y,
+      radial-gradient(circle, var(--butter) 0 3.5px, transparent 4.5px) 100% 0 / 20px 26px repeat-y,
+      linear-gradient(160deg, #5c1228, var(--velvet) 60%, #36091a);
+    box-shadow: 0 0 60px rgba(245,185,60,.18), inset 0 0 80px rgba(0,0,0,.35);
+  }
+  h1 {
+    font-family: "Limelight", "Barlow Condensed", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(30px, 4.3vw, 52px);
+    line-height: 1.1;
+    margin: 0 0 20px;
+    color: var(--butter);
+    text-shadow: 0 0 28px rgba(255,211,107,.45);
+  }
+  h1 .sub { display: block; margin-top: 12px; font-size: .62em; line-height: 1.2; color: #fff; text-shadow: none; }
+  .lede { font-size: clamp(17px, 1.8vw, 20px); max-width: 34em; margin: 0; color: #f6dbe2; }
+
+  .stage { position: relative; min-height: 310px; display: flex; align-items: center; justify-content: center; }
+  #fireworks { position: absolute; left: -30px; right: -30px; top: -50px; bottom: -40px; width: calc(100% + 60px); height: calc(100% + 90px); pointer-events: none; z-index: 0; }
+  .props { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 6px; }
+  .props svg { display: block; }
+  .remote { transform: rotate(8deg); filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
+  .popcorn { margin-left: -34px; transform: rotate(-6deg); filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
+
+  /* Countdown */
+  .timeline { margin: 44px 0 8px; }
+  .timeline h2, .section-title { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 28px; margin: 0 0 4px; letter-spacing: .01em; }
+  .timeline p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .strip-scroll { overflow-x: auto; padding-bottom: 8px; }
+  .tl { min-width: 1120px; }
+  .strip { position: relative; height: 84px; background: #05061a; border-radius: 6px 6px 0 0; border: 1px solid #262a63; border-bottom: 0; }
+  .strip::before, .strip::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 12px;
+    background: radial-gradient(circle, #20246b 0 3px, transparent 3.5px) 0 50% / 22px 12px repeat-x;
+  }
+  .strip::before { top: 5px; }
+  .strip::after { bottom: 5px; }
+  .track { position: absolute; left: 28px; right: 92px; top: 0; bottom: 0; }
+  .track .line { position: absolute; left: -28px; right: -64px; top: 50%; height: 2px; background: linear-gradient(90deg, #343a8f, var(--red)); transform: translateY(-1px); }
+  .hour { position: absolute; top: 50%; transform: translate(-50%, 12px); font-family: "Barlow Condensed", sans-serif; font-size: 15px; color: var(--muted); }
+  .hour::before { content: ""; position: absolute; left: 50%; top: -14px; width: 1px; height: 8px; background: #4a50a8; }
+  .dot { position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 2; }
+  .dot::before { content: ""; position: absolute; inset: 4px 3px 4px 6px; background: var(--gold); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform .15s, background .15s; }
+  .dot:hover::before, .dot.on::before { background: #fff; transform: scale(1.4); }
+  .dot:focus-visible, .lab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+  .midnight { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 22px; line-height: 1; color: var(--butter); }
+  .midnight small { display: block; font-size: 13px; font-weight: 500; color: #f0c9d3; margin-top: 3px; }
+
+  .callouts { position: relative; margin: 0; padding: 0 92px 14px 28px; background: #05061a; border: 1px solid #262a63; border-top: 0; border-radius: 0 0 6px 6px; }
+  .callouts svg { display: block; width: 100%; height: 46px; overflow: visible; }
+  .callouts path { fill: none; stroke: #4a50a8; stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke .15s; }
+  .callouts path.on { stroke: #fff; stroke-width: 2; }
+  .labels { display: grid; grid-template-columns: repeat(12, 1fr); }
+  .lab { background: transparent; border: 0; color: #fff; cursor: pointer; padding: 6px 3px; text-align: center; font: inherit; border-radius: 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: background .15s; }
+  .lab .n { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 16px; line-height: 1.1; }
+  .lab .t { font-size: 12.5px; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .lab:hover, .lab.on { background: #20246b; }
+
+  /* Tickets */
+  .section-title { margin: 40px 0 18px; }
+  .tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+  .ticket { position: relative; display: flex; color: var(--ink); border-radius: 10px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); transition: transform .15s; scroll-margin-top: 24px; }
+  .ticket:hover, .ticket.on { transform: translateY(-3px); }
+  .ticket.on { filter: drop-shadow(0 0 3px var(--cyan)) drop-shadow(0 0 10px rgba(92,225,230,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+  .main { position: relative; flex: 1; min-width: 0; background: var(--paper); padding: 20px 20px 18px 22px; border-radius: 10px 0 0 10px; display: flex; flex-direction: column; gap: 6px; }
+  .show { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 31px; line-height: 1.05; margin: 0; color: #c4172f; }
+  .moment { font-size: 17px; font-weight: 600; line-height: 1.25; margin: 0; color: var(--ink); }
+  .cut { align-self: flex-start; background: var(--ink); color: var(--butter); font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 3px; }
+  .ts { margin-top: auto; padding-top: 10px; border-top: 2px dotted #cdbf9f; display: flex; align-items: baseline; gap: 10px; }
+  .ts .lbl { font-size: 13px; color: #6b5f86; font-weight: 500; }
+  .ts .val { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .stub { position: relative; width: 138px; flex: none; background: var(--red); color: #fff; border-radius: 0 10px 10px 0; padding: 18px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2px; border-left: 2px dashed rgba(255,255,255,.55); }
+  .main::after, .stub::before { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--night); z-index: 1; }
+  .main::after { right: -10px; top: -9px; }
+  .stub::before { left: -10px; bottom: -9px; }
+  .stub .lbl { font-size: 13px; font-weight: 500; color: #ffe0e5; }
+  .stub .time { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stub .ampm { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 20px; }
+  .stub svg { width: 22px; height: 22px; fill: var(--butter); margin-bottom: 4px; }
+
+  /* Footer */
+  .foot { margin-top: 34px; padding-top: 18px; border-top: 1px solid #262a63; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  .note { margin: 0; color: var(--muted); font-size: 14px; max-width: 46em; }
+  .brand { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .01em; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 20px; height: 20px; fill: var(--gold); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .stage { min-height: 270px; }
+    .marquee { padding: 44px 34px; }
+  }
+  @media (max-width: 420px) {
+    .tickets { grid-template-columns: 1fr; }
+    .stub { width: 112px; }
+    .stub .time { font-size: 32px; }
+    .show { font-size: 27px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ticket, .dot::before { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="marquee">
+      <h1>New Year’s Eve TV/Movie Moments:<span class="sub">Exact Start Times So That Iconic Scenes Hit At Midnight</span></h1>
+      <p class="lede">Start each movie or episode at the time shown and the iconic scene lands exactly at 12:00 AM on New Year’s Eve.</p>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <canvas id="fireworks"></canvas>
+      <div class="props">
+        <svg class="remote" width="96" height="236" viewBox="0 0 90 220">
+          <rect x="10" y="5" width="70" height="210" rx="24" fill="#2a2d6e" stroke="#4a50a8" stroke-width="2"/>
+          <circle cx="45" cy="34" r="9" fill="#ff4d5e"/>
+          <path d="M45 28v7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="45" cy="92" r="22" fill="#f5b93c"/>
+          <path d="M39 80v24l20-12z" fill="#1c1633"/>
+          <circle cx="25" cy="144" r="12" fill="#3c4194"/>
+          <circle cx="65" cy="144" r="12" fill="#3c4194"/>
+          <rect x="60" y="139" width="10" height="10" rx="1.5" fill="#fff"/>
+          <path d="M30 138v12l-8-6zM22 138v12" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+          <g fill="#3c4194">
+            <circle cx="28" cy="178" r="6"/><circle cx="45" cy="178" r="6"/><circle cx="62" cy="178" r="6"/>
+            <circle cx="28" cy="198" r="6"/><circle cx="45" cy="198" r="6"/><circle cx="62" cy="198" r="6"/>
+          </g>
+        </svg>
+
+        <svg class="popcorn" width="160" height="188" viewBox="0 0 120 140">
+          <defs>
+            <g id="kernel">
+              <g fill="#e2a93f" stroke="#e2a93f" stroke-width="3" stroke-linejoin="round">
+                <circle cx="-6" cy="-3" r="5.2"/><circle cx="5" cy="-5" r="5.6"/><circle cx="8" cy="3" r="4.6"/>
+                <circle cx="-1" cy="5" r="5.4"/><circle cx="-8" cy="4" r="4.4"/><circle cx="1" cy="-1" r="5"/>
+              </g>
+              <g fill="#fff7de">
+                <circle cx="-6" cy="-3" r="5.2"/><circle cx="5" cy="-5" r="5.6"/><circle cx="8" cy="3" r="4.6"/>
+                <circle cx="-1" cy="5" r="5.4"/><circle cx="-8" cy="4" r="4.4"/><circle cx="1" cy="-1" r="5"/>
+              </g>
+              <path d="M-3 1q3-4 7 0q-1 4-4 4q-4 0-3-4z" fill="#f7c948"/>
+              <circle cx="-4.5" cy="-1" r="1.3" fill="#a8641f"/>
+            </g>
+          </defs>
+          <g>
+            <use href="#kernel" transform="translate(44 22) rotate(-20) scale(1.15)"/>
+            <use href="#kernel" transform="translate(66 20) rotate(25) scale(1.2)"/>
+            <use href="#kernel" transform="translate(84 28) rotate(60) scale(1.05)"/>
+            <use href="#kernel" transform="translate(28 31) rotate(40) scale(1.05)"/>
+            <use href="#kernel" transform="translate(54 31) rotate(-50) scale(1.25)"/>
+            <use href="#kernel" transform="translate(76 36) rotate(10) scale(1.2)"/>
+            <use href="#kernel" transform="translate(96 38) rotate(-35) scale(1.05)"/>
+            <use href="#kernel" transform="translate(20 42) rotate(15) scale(1)"/>
+            <use href="#kernel" transform="translate(40 42) rotate(75) scale(1.2)"/>
+            <use href="#kernel" transform="translate(64 44) rotate(-15) scale(1.15)"/>
+            <use href="#kernel" transform="translate(86 47) rotate(50) scale(1.15)"/>
+            <use href="#kernel" transform="translate(28 50) rotate(-60) scale(1)"/>
+            <use href="#kernel" transform="translate(52 51) rotate(30) scale(1.1)"/>
+            <use href="#kernel" transform="translate(74 53) rotate(-30) scale(1)"/>
+            <use href="#kernel" transform="translate(100 52) rotate(20) scale(0.95)"/>
+          </g>
+          <polygon points="20,55 36,55 43.2,130 32,130" fill="#d7263d"/>
+          <polygon points="36,55 52,55 54.4,130 43.2,130" fill="#fff4e0"/>
+          <polygon points="52,55 68,55 65.6,130 54.4,130" fill="#d7263d"/>
+          <polygon points="68,55 84,55 76.8,130 65.6,130" fill="#fff4e0"/>
+          <polygon points="84,55 100,55 88,130 76.8,130" fill="#d7263d"/>
+          <rect x="16" y="54" width="88" height="9" rx="4" fill="#d7263d"/>
+          <rect x="30" y="128" width="60" height="7" rx="3" fill="#a81c2f"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section class="timeline" aria-labelledby="tl-title">
+    <h2 id="tl-title">Countdown to midnight</h2>
+    <p>Select a title to jump to its ticket.</p>
+    <div class="strip-scroll">
+      <div class="tl">
+        <div class="strip">
+          <div class="track" id="track"><div class="line"></div></div>
+          <div class="midnight">12:00<small>AM</small></div>
+        </div>
+        <div class="callouts">
+          <svg id="leaders" viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="labels" id="labels"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">All 12 moments</h2>
+  <main class="tickets" id="tickets"></main>
+
+  <footer class="foot">
+    <p class="note">All timestamps refer to the standard versions of the movies and TV series available on streaming, except The Lord of the Rings: The Two Towers, which refers to the extended version.</p>
+    <div class="brand">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z"/></svg>
+      ActionNetwork.com
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var DATA = [
+    { moment: "Elphaba’s Defying Gravity Battle Cry", show: "Wicked", short: "Wicked", ts: "02:30:19", start: "9:29:41 pm" },
+    { moment: "Jay Gatsby’s Toast", show: "The Great Gatsby (2013 version)", short: "The Great Gatsby", ts: "00:30:03", start: "11:29:57 pm" },
+    { moment: "Rocky At The Top Of The Stairs", show: "Rocky", short: "Rocky", ts: "01:29:18", start: "10:30:42 pm" },
+    { moment: "New Year’s Eve Party", show: "When Harry Met Sally", short: "When Harry Met Sally", ts: "01:29:03", start: "10:30:27 pm" },
+    { moment: "Harry vs. Voldemort: Final Battle", show: "Harry Potter 7, Part 2", short: "Harry Potter 7", ts: "01:49:55", start: "10:10:05 pm" },
+    { moment: "Beth Harmon’s Final Chess Match", show: "The Queen’s Gambit (1x7)", short: "The Queen’s Gambit", ts: "00:59:59", start: "11:00:01 pm" },
+    { moment: "“The Winner Takes It All”", show: "Mamma Mia!", short: "Mamma Mia!", ts: "01:20:40", start: "10:39:20 pm" },
+    { moment: "Ross & Rachel’s First Kiss", show: "Friends (2x7)", short: "Friends", ts: "00:20:40", start: "11:39:20 pm" },
+    { moment: "“So It Begins...”", show: "The Lord of the Rings: The Two Towers", short: "The Two Towers", ts: "02:46:41", start: "9:13:19 pm", cut: "Extended version" },
+    { moment: "Max’s “Running Up That Hill” Moment", show: "Stranger Things (4x4)", short: "Stranger Things", ts: "01:11:48", start: "10:48:12 pm" },
+    { moment: "The Building Collapse", show: "Fight Club", short: "Fight Club", ts: "01:25:00", start: "10:35:00 pm" },
+    { moment: "Neo Flying", show: "The Matrix", short: "The Matrix", ts: "02:09:15", start: "9:50:45 pm" }
+  ];
+
+  DATA.forEach(function (d, i) {
+    var m = d.start.match(/(\d+):(\d+):(\d+)\s*(am|pm)/i);
+    var h = parseInt(m[1], 10) % 12 + (m[4].toLowerCase() === "pm" ? 12 : 0);
+    d.sec = h * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
+    d.idx = i;
+    d.time = m[1] + ":" + m[2] + ":" + m[3];
+    d.ampm = m[4].toLowerCase();
+  });
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var PLAY = '<svg viewBox="0 0 12 12"><path d="M2 1v10l9-5z"/></svg>';
+
+  // Tickets, in the original order
+  document.getElementById("tickets").innerHTML = DATA.map(function (d) {
+    return '<article class="ticket" id="t' + d.idx + '" data-i="' + d.idx + '">' +
+      '<div class="main">' +
+        (d.cut ? '<span class="cut">' + esc(d.cut) + '</span>' : '') +
+        '<h3 class="show">' + esc(d.moment) + '</h3>' +
+        '<p class="moment">' + esc(d.show) + '</p>' +
+        '<div class="ts"><span class="lbl">Scene timestamp</span><span class="val">' + d.ts + '</span></div>' +
+      '</div>' +
+      '<div class="stub">' + PLAY +
+        '<span class="lbl">Press play at</span>' +
+        '<span class="time">' + d.time + '</span>' +
+        '<span class="ampm">' + d.ampm + '</span>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+
+  // Countdown: markers by time on the strip, titles in evenly spaced slots with leader lines
+  var T0 = 21 * 3600, SPAN = 3 * 3600;
+  function pct(sec) { return ((sec - T0) / SPAN) * 100; }
+  var track = document.getElementById("track");
+  [["9 pm", 21], ["10 pm", 22], ["11 pm", 23]].forEach(function (h) {
+    var el = document.createElement("div");
+    el.className = "hour";
+    el.style.left = pct(h[1] * 3600) + "%";
+    el.textContent = h[0];
+    track.appendChild(el);
+  });
+
+  var sorted = DATA.slice().sort(function (a, b) { return a.sec - b.sec; });
+  var labels = document.getElementById("labels");
+  var leaders = document.getElementById("leaders");
+  var NS = "http://www.w3.org/2000/svg";
+  var dots = {}, labs = {}, paths = {};
+
+  function go(d) {
+    var t = document.getElementById("t" + d.idx);
+    t.scrollIntoView({ behavior: "smooth", block: "center" });
+    mark(d.idx, true);
+    setTimeout(function () { mark(d.idx, false); }, 2200);
+  }
+
+  sorted.forEach(function (d, k) {
+    var mx = pct(d.sec), lx = (k + 0.5) / sorted.length * 100;
+
+    var b = document.createElement("button");
+    b.className = "dot";
+    b.style.left = mx + "%";
+    b.setAttribute("aria-label", d.short + ", press play at " + d.start);
+    b.addEventListener("click", function () { go(d); });
+    b.addEventListener("mouseenter", function () { mark(d.idx, true); });
+    b.addEventListener("mouseleave", function () { mark(d.idx, false); });
+    track.appendChild(b);
+    dots[d.idx] = b;
+
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M" + mx + " 0 V8 L" + lx + " 34 V46");
+    leaders.appendChild(p);
+    paths[d.idx] = p;
+
+    var l = document.createElement("button");
+    l.className = "lab";
+    l.innerHTML = '<span class="n">' + esc(d.short) + '</span><span class="t">' + d.start + '</span>';
+    l.addEventListener("click", function () { go(d); });
+    l.addEventListener("mouseenter", function () { mark(d.idx, true); });
+    l.addEventListener("mouseleave", function () { mark(d.idx, false); });
+    labels.appendChild(l);
+    labs[d.idx] = l;
+  });
+
+  function mark(i, on) {
+    var t = document.getElementById("t" + i);
+    if (t) t.classList.toggle("on", on);
+    if (dots[i]) dots[i].classList.toggle("on", on);
+    if (labs[i]) labs[i].classList.toggle("on", on);
+    if (paths[i]) paths[i].classList.toggle("on", on);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".ticket"), function (el) {
+    var i = el.getAttribute("data-i");
+    el.addEventListener("mouseenter", function () { mark(i, true); });
+    el.addEventListener("mouseleave", function () { mark(i, false); });
+  });
+
+  // Fireworks on both sides of the remote
+  var cv = document.getElementById("fireworks");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && cv.getContext) {
+    var ctx = cv.getContext("2d"), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), parts = [], next = 0, side = 0;
+    var COLORS = ["#ffd36b", "#ff5c8a", "#5ce1e6", "#ffffff", "#ff9f5c", "#b58cff"];
+    function size() {
+      var r = cv.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size(); window.addEventListener("resize", size);
+    function burst(left) {
+      var x = W * (left ? 0.05 + Math.random() * 0.2 : 0.75 + Math.random() * 0.2);
+      var y = H * (0.12 + Math.random() * 0.5);
+      var c = COLORS[Math.floor(Math.random() * COLORS.length)], c2 = COLORS[Math.floor(Math.random() * COLORS.length)];
+      var n = 70, power = 1.9 + Math.random() * 1.3;
+      for (var i = 0; i < n; i++) {
+        var a = (Math.PI * 2 * i) / n + Math.random() * 0.1, s = power * (0.55 + (i % 2) * 0.45);
+        parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: i % 3 ? c : c2, r: 2.2 + Math.random() * 1.2 });
+      }
+    }
+    function frame(t) {
+      if (!document.hidden) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.fillStyle = "rgba(0,0,0,0.14)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = "lighter";
+        if (t > next) { side = 1 - side; burst(side === 0); next = t + 650 + Math.random() * 700; }
+        parts = parts.filter(function (p) { return p.life > 0.02; });
+        parts.forEach(function (p) {
+          p.x += p.vx; p.y += p.vy; p.vx *= 0.986; p.vy = p.vy * 0.986 + 0.03; p.life *= 0.978;
+          ctx.globalAlpha = Math.min(1, p.life * 1.3);
+          ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.6 + p.life * 0.4), 0, 6.283); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>
