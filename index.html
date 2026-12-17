@@ -74,7 +74,7 @@
   .timeline p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
   .strip-scroll { overflow-x: auto; padding-bottom: 8px; }
   .tl { min-width: 1120px; }
-  .strip { position: relative; height: 84px; background: #05061a; border-radius: 6px 6px 0 0; border: 1px solid #262a63; border-bottom: 0; }
+  .strip { position: relative; height: 106px; background: #05061a; border-radius: 6px 6px 0 0; border: 1px solid #262a63; border-bottom: 0; }
   .strip::before, .strip::after {
     content: ""; position: absolute; left: 0; right: 0; height: 12px;
     background: radial-gradient(circle, #20246b 0 3px, transparent 3.5px) 0 50% / 22px 12px repeat-x;
@@ -83,7 +83,7 @@
   .strip::after { bottom: 5px; }
   .track { position: absolute; left: 28px; right: 92px; top: 0; bottom: 0; }
   .track .line { position: absolute; left: -28px; right: -64px; top: 50%; height: 2px; background: linear-gradient(90deg, #343a8f, var(--red)); transform: translateY(-1px); }
-  .hour { position: absolute; top: 50%; transform: translate(-50%, 12px); font-family: "Barlow Condensed", sans-serif; font-size: 15px; color: var(--muted); }
+  .hour { position: absolute; top: 50%; transform: translate(-50%, 17px); font-family: "Barlow Condensed", sans-serif; font-size: 15px; color: var(--muted); }
   .hour::before { content: ""; position: absolute; left: 50%; top: -14px; width: 1px; height: 8px; background: #4a50a8; }
   .dot { position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 2; }
   .dot::before { content: ""; position: absolute; inset: 4px 3px 4px 6px; background: var(--gold); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform .15s, background .15s; }
@@ -115,14 +115,16 @@
   .ts { margin-top: auto; padding-top: 10px; border-top: 2px dotted #cdbf9f; display: flex; align-items: baseline; gap: 10px; }
   .ts .lbl { font-size: 13px; color: #6b5f86; font-weight: 500; }
   .ts .val { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-  .stub { position: relative; width: 138px; flex: none; background: var(--red); color: #fff; border-radius: 0 10px 10px 0; padding: 18px 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2px; border-left: 2px dashed rgba(255,255,255,.55); }
+  .stub { position: relative; width: 138px; flex: none; background: var(--red); color: #fff; border-radius: 0 10px 10px 0; padding: 56px 12px 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2px; border-left: 2px dashed rgba(255,255,255,.55); }
   .main::after, .stub::before { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--night); z-index: 1; }
   .main::after { right: -10px; top: -9px; }
   .stub::before { left: -10px; bottom: -9px; }
   .stub .lbl { font-size: 13px; font-weight: 500; color: #ffe0e5; }
-  .stub .time { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stub .time { white-space: nowrap; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
   .stub .ampm { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 20px; }
-  .stub svg { width: 22px; height: 22px; fill: var(--butter); margin-bottom: 4px; }
+  .stub .lbl svg { width: 12px; height: 12px; fill: var(--butter); display: inline-block; margin: 0 6px -1px 0; }
+  .stub .clock { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+  .stub .h24 { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.35); width: 100%; font-weight: 600; font-size: 15px; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: #ffd9de; }
 
   /* Footer */
   .foot { margin-top: 34px; padding-top: 18px; border-top: 1px solid #262a63; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
@@ -271,11 +273,28 @@
     d.sec = h * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
     d.idx = i;
     d.time = m[1] + ":" + m[2] + ":" + m[3];
-    d.ampm = m[4].toLowerCase();
+    d.ampm = m[4].toUpperCase();
+    d.startPM = d.time + " " + d.ampm;
   });
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   var PLAY = '<svg viewBox="0 0 12 12"><path d="M2 1v10l9-5z"/></svg>';
+  function h24(d) {
+    var q = d.time.split(":"), h = (+q[0]) % 12 + (d.ampm === "PM" ? 12 : 0);
+    return (h < 10 ? "0" : "") + h + ":" + q[1] + ":" + q[2];
+  }
+  function clock(d) {
+    var q = h24(d).split(":").map(Number), h = q[0] % 12, m = q[1], sec = q[2];
+    var ha = (h + m / 60 + sec / 3600) * 30, ma = (m + sec / 60) * 6, ticks = "";
+    for (var i = 0; i < 12; i++) {
+      var big = i % 3 === 0;
+      ticks += '<line x1="24" y1="' + (big ? 5 : 6.5) + '" x2="24" y2="' + (big ? 9.5 : 8.5) + '" stroke="#1c1633" stroke-width="' + (big ? 2 : 1.2) + '" transform="rotate(' + (i * 30) + ' 24 24)"/>';
+    }
+    return '<svg class="clock" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#fbf3e0" stroke="#ffd36b" stroke-width="3"/>' + ticks +
+      '<line x1="24" y1="26" x2="24" y2="12.5" stroke="#1c1633" stroke-width="3.2" stroke-linecap="round" transform="rotate(' + ha + ' 24 24)"/>' +
+      '<line x1="24" y1="27" x2="24" y2="7.5" stroke="#d7263d" stroke-width="2.2" stroke-linecap="round" transform="rotate(' + ma + ' 24 24)"/>' +
+      '<circle cx="24" cy="24" r="2.4" fill="#1c1633"/></svg>';
+  }
 
   // Tickets, in the original order
   document.getElementById("tickets").innerHTML = DATA.map(function (d) {
@@ -286,10 +305,11 @@
         '<p class="moment">' + esc(d.show) + '</p>' +
         '<div class="ts"><span class="lbl">Scene timestamp</span><span class="val">' + d.ts + '</span></div>' +
       '</div>' +
-      '<div class="stub">' + PLAY +
-        '<span class="lbl">Press play at</span>' +
+      '<div class="stub">' + clock(d) +
+        '<span class="lbl">' + PLAY + 'Press play at</span>' +
         '<span class="time">' + d.time + '</span>' +
         '<span class="ampm">' + d.ampm + '</span>' +
+        '<span class="h24">' + h24(d) + '</span>' +
       '</div>' +
     '</article>';
   }).join("");
@@ -298,7 +318,7 @@
   var T0 = 21 * 3600, SPAN = 3 * 3600;
   function pct(sec) { return ((sec - T0) / SPAN) * 100; }
   var track = document.getElementById("track");
-  [["9 pm", 21], ["10 pm", 22], ["11 pm", 23]].forEach(function (h) {
+  [["9 PM", 21], ["10 PM", 22], ["11 PM", 23]].forEach(function (h) {
     var el = document.createElement("div");
     el.className = "hour";
     el.style.left = pct(h[1] * 3600) + "%";
@@ -325,7 +345,7 @@
     var b = document.createElement("button");
     b.className = "dot";
     b.style.left = mx + "%";
-    b.setAttribute("aria-label", d.short + ", press play at " + d.start);
+    b.setAttribute("aria-label", d.short + ", press play at " + d.startPM);
     b.addEventListener("click", function () { go(d); });
     b.addEventListener("mouseenter", function () { mark(d.idx, true); });
     b.addEventListener("mouseleave", function () { mark(d.idx, false); });
@@ -339,7 +359,7 @@
 
     var l = document.createElement("button");
     l.className = "lab";
-    l.innerHTML = '<span class="n">' + esc(d.short) + '</span><span class="t">' + d.start + '</span>';
+    l.innerHTML = '<span class="n">' + esc(d.short) + '</span><span class="t">' + d.startPM + '</span>';
     l.addEventListener("click", function () { go(d); });
     l.addEventListener("mouseenter", function () { mark(d.idx, true); });
     l.addEventListener("mouseleave", function () { mark(d.idx, false); });
